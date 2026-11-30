@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home | Patrick Cheng</title>
+  <meta name="description" content="Yunqian (Patrick) Cheng — Ph.D. candidate in Computer Science at UC Santa Cruz. Indoor localization, 3D vision, and spatial AI." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#top">Patrick / Yunqian Cheng</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#news">News</a>
+        <a href="#topics">Topics</a>
+        <a href="#projects">Projects</a>
+        <a href="#courses">Courses</a>
+        <a href="#contact">Contact</a>
+        <a href="https://drive.google.com/file/d/1Jz4htShSQX1Viis3fL5ZaIbb775TXdg1/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="eyebrow">Ph.D. Candidate in Computer Science</p>
+          <h1>Yunqian Cheng 程云牵</h1>
+          <p class="subtitle">Computer Vision Lab, University of California — Santa Cruz</p>
+          <div class="bio">
+            <p>
+              I am a fifth-year Ph.D. candidate at the University of California — Santa Cruz, advised by Roberto Manduchi.
+              My research focuses on 3D Vision, Indoor Localization, and Human-Computer Interaction. I am also interested
+              in their application in AR/VR/MR and assistive technologies. Prior to joining UCSC, I completed my BS in
+              Informatics at the University of Washington — Seattle.
+            </p>
+            <p>
+              Until this point, I have interned at Amazon, Ai2, Curie Vision, and more. I am currently looking for
+              full-time opportunities as an Applied Scientist in the space of indoor localization and mapping.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="btn btn--primary" href="#contact">Contact Info</a>
+            <a class="btn" href="https://drive.google.com/file/d/1Jz4htShSQX1Viis3fL5ZaIbb775TXdg1/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+          </div>
+          <div class="social">
+            <a href="https://www.linkedin.com/in/cyqpp/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/Head-inthe-Cloud" target="_blank" rel="noopener">Github</a>
+            <a href="https://scholar.google.com/citations?user=Li5XdUsAAAAJ&amp;hl=en&amp;oi=sra" target="_blank" rel="noopener">Google Scholar</a>
+          </div>
+        </div>
+        <figure class="portrait">
+          <img src="assets/images/profile.jpg" alt="Portrait of Yunqian (Patrick) Cheng" width="606" height="524" />
+        </figure>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="wrap">
+        <h2 class="section-title">News</h2>
+        <ul class="news">
+          <li>
+            <h3>09/16/2026 · SlugTrails benchmark release</h3>
+            <p>
+              SlugTrails is a project I led at UC Santa Cruz. It is a large-building floor-plan localization benchmark
+              built with realistic egocentric data: Aria glasses recordings across 3 campus buildings and 6 floors
+              (~22K m²), with CAD-derived floor plans, laser-anchored trajectories, and a unified protocol covering
+              single-frame, multi-view sweep, and sequential localization. In the paper we show that existing models
+              nearly fail in the wild while fine-tuning on SlugTrails substantially improves performance that can be
+              generalized across datasets—evidence that floor-plan localization is limited more by indoor data than by
+              architecture.
+              <a href="https://arxiv.org/abs/2609.19876" target="_blank" rel="noopener">SlugTrails</a>
+            </p>
+          </li>
+          <li>
+            <h3>04/07/2026 · WildDet3D Project release — Ai2</h3>
+            <p>
+              WildDet3D is a project that I collaborated on during my time at Ai2. It is a state-of-the-art,
+              open-vocabulary 3D detection model that combines practicality and robustness by taking multi-modal
+              prompting (point, text, box, depth) and training on a diverse dataset of 1M real images across 13.5K
+              categories — the largest 3D detection dataset to date. It also comes with a benchmark, an iOS App, and
+              demos with AR/VR.
+              <a href="https://allenai.org/blog/wilddet3d" target="_blank" rel="noopener">WildDet3D</a>
+            </p>
+          </li>
+          <li>
+            <h3>11/10/2025 · Paper accepted to WACV 2026</h3>
+            <p>
+              We are excited to share that our paper “PALMS+: Modular Image-Based Floor Plan Localization Leveraging
+              Depth Foundation Model” has been accepted to WACV 2026 — the Winter Conference on Applications of
+              Computer Vision in Tucson, Arizona.
+              <a href="https://arxiv.org/abs/2511.09724" target="_blank" rel="noopener">PALMS+</a>
+            </p>
+          </li>
+          <li>
+            <h3>04/30/2025 · Reviewer of the Month — mHealth</h3>
+            <p>
+              Highlighted as one of the Reviewers of the month by the mHealth journal.
+              <a href="https://mhealth.amegroups.org/post/view/reviewer-of-the-month-2025" target="_blank" rel="noopener">Announcement</a>
+            </p>
+          </li>
+          <li>
+            <h3>11/20/2024 · Presenting work at the 4th Southwest Fire Ecology Conference</h3>
+            <p>
+              We will be presenting our work with Ai2's Wildlands team: Auto-photoload: Automating fine woody fuel load
+              estimation using computer vision, at the 4th Southwest Fire Ecology Conference in Santa Fe.
+              <a href="https://swfireconference.org/schedule/" target="_blank" rel="noopener">Conference schedule</a>
+            </p>
+          </li>
+          <li>
+            <h3>10/17/2024 · Best Presentation Award at IPIN 2024</h3>
+            <p>
+              Our presentation of the paper “PALMS: Plane-based Accessible Indoor Localization Using Mobile Smartphones”
+              has received the Best Presentation award at IPIN 2024 — the 14th International Conference on Indoor
+              Positioning and Indoor Navigation in Hong Kong!
+              <a href="https://arxiv.org/abs/2410.15694" target="_blank" rel="noopener">PALMS</a>
+            </p>
+          </li>
+          <li>
+            <h3>09/19/2024 · Work presented at NOAA AI Workshop</h3>
+            <p>
+              Presented our work at Ai2 on using deep learning to automate the Photoload sampling technique for forest
+              fire management at the 6th NOAA AI Workshop. (I took Patrick Johnson's time slot)
+              <a href="https://www.noaa.gov/ai/events/6th-noaa-ai-workshop-2024" target="_blank" rel="noopener">NOAA AI Workshop</a>
+            </p>
+          </li>
+          <li>
+            <h3>07/29/2024 · Paper accepted to IPIN 2024</h3>
+            <p>
+              We are excited to share that our paper “PALMS: Plane-based Accessible Indoor Localization Using Mobile
+              Smartphones” has been accepted by IPIN 2024 — the 14th International Conference on Indoor Positioning and
+              Indoor Navigation in Hong Kong.
+              <a href="https://arxiv.org/abs/2410.15694" target="_blank" rel="noopener">PALMS</a>
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="topics">
+      <div class="wrap">
+        <h2 class="section-title">Interested Topics</h2>
+        <div class="topics">
+          <article class="topic">
+            <img src="assets/images/scene-understanding.png" alt="3D scene understanding" width="180" height="180" />
+            <div>
+              <h3>3D Scene Understanding</h3>
+              <p>
+                Understanding the world around us using camera, LiDAR, etc. This includes localization, object
+                detection, logical reasoning with common-sense, and representing this information with
+                human-interpretable natural language.
+              </p>
+            </div>
+          </article>
+          <article class="topic">
+            <img src="assets/images/smart-glass.png" alt="Smart glasses" width="180" height="180" />
+            <div>
+              <h3>Assistive Technology for Visually Impaired</h3>
+              <p>
+                Algorithms and devices in the forms of smart glasses, smartphone apps, etc. that are built for fostering
+                independent living of blind and visually impaired (BVI) people.
+              </p>
+            </div>
+          </article>
+          <article class="topic">
+            <img src="assets/images/indoor-loc.jpg" alt="Indoor localization" width="180" height="180" />
+            <div>
+              <h3>Indoor Localization</h3>
+              <p>
+                Use computer vision to locate and track the user in a building given a floor plan of the building, a
+                rotational scan with a smartphone camera, and the data from IMU sensors on phone.
+              </p>
+            </div>
+          </article>
+          <article class="topic">
+            <img src="assets/images/arvr.jpg" alt="AR VR MR and 3D reconstruction" width="180" height="180" />
+            <div>
+              <h3>AR/VR/MR &amp; 3D Reconstruction</h3>
+              <p>
+                Sparse-view reconstruction and its application in creating 3D assets at scale. See the immersive shoe
+                shopping experience I helped create on Apple Vision Pro
+                (<a href="https://www.youtube.com/watch?v=X-0wU4TBV7c" target="_blank" rel="noopener">link</a>).
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <h2 class="section-title">Works &amp; Projects</h2>
+        <div class="gallery" aria-label="Project gallery">
+          <figure><img src="assets/images/project-01.jpg" alt="Project visual 1" width="400" height="400" /></figure>
+          <figure><img src="assets/images/project-02.png" alt="An overview of the PALMS-Plus framework." width="400" height="400" /></figure>
+          <figure><img src="assets/images/project-03.png" alt="Project visual 3" width="400" height="400" /></figure>
+          <figure><img src="assets/images/project-04.png" alt="Project visual 4" width="400" height="400" /></figure>
+          <figure><img src="assets/images/project-05.png" alt="Project visual 5" width="400" height="400" /></figure>
+          <figure><img src="assets/images/project-06.jpg" alt="Project visual 6" width="400" height="400" /></figure>
+          <figure><img src="assets/images/project-07.png" alt="Project visual 7" width="400" height="400" /></figure>
+          <figure><img src="assets/images/project-08.png" alt="Project visual 8" width="400" height="400" /></figure>
+        </div>
+        <a class="btn more-link" href="https://583482035.wixsite.com/home/collection" target="_blank" rel="noopener">Learn More Details (Wix gallery)</a>
+      </div>
+    </section>
+
+    <section id="courses">
+      <div class="wrap">
+        <h2 class="section-title">Related Courses</h2>
+        <div class="courses">
+          <article class="course-card">
+            <h3>University of California — Santa Cruz</h3>
+            <p>
+              Computer Vision, Computer Graphics, Natural Language Processing, Machine Learning, Artificial
+              Intelligence, Linear Algebra, Responsible Data Science, Software Reuse and Component-Based Software
+              Engineering, Analysis of Algorithms, Distributed Systems
+            </p>
+          </article>
+          <article class="course-card">
+            <h3>University of Washington — Seattle</h3>
+            <p>
+              Computer Vision, Deep Learning, Research Methods, Data Structure and Algorithms, Software Architecture
+              for Interactive Systems, Advanced Matrix Algebra, Intro to Database Systems, Elements of Statistical
+              Methods, Design Methods
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-box">
+          <p>If you are interested in collaborations or providing work opportunities, please contact me using the following:</p>
+          <p>Work: <a href="mailto:cyqppwork@hotmail.com">cyqppwork@hotmail.com</a></p>
+          <p>UCSC: <a href="mailto:ychen827@ucsc.edu">ychen827@ucsc.edu</a></p>
+          <p>(586) 940-0968</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2022–2026 by Patrick Cheng. Migrated from Wix to GitHub Pages (preview).</p>
+    </div>
+  </footer>
+</body>
+</html>
