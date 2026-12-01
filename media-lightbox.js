@@ -11,10 +11,14 @@
   let originRect = null;
   let flyer = null;
   let closing = false;
+  let youtubeWatchTimer = null;
+  let youtubeMessageHandler = null;
+  let youtubeResolved = false;
 
   const DURATION = 550;
   const PAD_X = 0.92;
   const PAD_Y = 0.88;
+  const YOUTUBE_READY_MS = 6000;
   const TRIGGER_SEL = ".news-card__media, .work-card__media, .selected-work__media";
 
   function lockScroll() {
@@ -96,7 +100,144 @@
     });
   }
 
+  function watchUrlFor(videoId, trigger) {
+    return (
+      trigger.getAttribute("data-watch-url") ||
+      `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`
+    );
+  }
+
+  function clearYoutubeWatchers() {
+    if (youtubeWatchTimer) {
+      window.clearTimeout(youtubeWatchTimer);
+      youtubeWatchTimer = null;
+    }
+    if (youtubeMessageHandler) {
+      window.removeEventListener("message", youtubeMessageHandler);
+      youtubeMessageHandler = null;
+    }
+    youtubeResolved = false;
+  }
+
+  function addYoutubeWatchLink(watchUrl) {
+    if (!flyer || flyer.querySelector(".lightbox__yt-link")) return;
+    const link = document.createElement("a");
+    link.className = "lightbox__yt-link";
+    link.href = watchUrl;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Watch on YouTube";
+    flyer.appendChild(link);
+  }
+
+  function showYoutubeFallback(watchUrl) {
+    if (!flyer || youtubeResolved) return;
+    youtubeResolved = true;
+    clearYoutubeWatchers();
+
+    if (activeFrame) {
+      activeFrame.remove();
+      activeFrame = null;
+    }
+
+    const cover = flyer.querySelector("img");
+    if (cover) {
+      cover.style.opacity = "1";
+      cover.style.pointerEvents = "none";
+    }
+
+    flyer.classList.add("is-fallback");
+    flyer.querySelector(".lightbox__yt-link")?.remove();
+
+    let fallback = flyer.querySelector(".lightbox__fallback");
+    if (!fallback) {
+      fallback = document.createElement("div");
+      fallback.className = "lightbox__fallback";
+      fallback.innerHTML = `
+        <p>This video couldn’t be played here.</p>
+        <a class="lightbox__fallback-link" href="${watchUrl}" target="_blank" rel="noopener">Watch on YouTube</a>
+      `;
+      flyer.appendChild(fallback);
+    }
+  }
+
+  function markYoutubeReady() {
+    if (youtubeResolved) return;
+    youtubeResolved = true;
+    if (youtubeWatchTimer) {
+      window.clearTimeout(youtubeWatchTimer);
+      youtubeWatchTimer = null;
+    }
+  }
+
+  function attachYoutubeWatchers(frame, watchUrl) {
+    clearYoutubeWatchers();
+    youtubeResolved = false;
+    addYoutubeWatchLink(watchUrl);
+
+    youtubeMessageHandler = (event) => {
+      if (!frame || event.source !== frame.contentWindow) return;
+      let data = event.data;
+      if (typeof data === "string") {
+        try {
+          data = JSON.parse(data);
+        } catch {
+          return;
+        }
+      }
+      if (!data || typeof data !== "object") return;
+
+      const eventName = data.event || data.info;
+      if (eventName === "onError") {
+        showYoutubeFallback(watchUrl);
+        return;
+      }
+      if (
+        eventName === "onReady" ||
+        eventName === "infoDelivery" ||
+        eventName === "initialDelivery" ||
+        eventName === "onStateChange"
+      ) {
+        markYoutubeReady();
+      }
+    };
+    window.addEventListener("message", youtubeMessageHandler);
+
+    const ping = () => {
+      if (!frame?.contentWindow || youtubeResolved) return;
+      try {
+        frame.contentWindow.postMessage(
+          JSON.stringify({ event: "listening", id: frame.id || "lightbox-yt" }),
+          "*"
+        );
+        frame.contentWindow.postMessage(
+          JSON.stringify({
+            event: "command",
+            func: "addEventListener",
+            args: ["onError"],
+          }),
+          "*"
+        );
+      } catch {
+        // Cross-origin/postMessage failures fall through to the timeout.
+      }
+    };
+
+    frame.addEventListener("load", () => {
+      ping();
+      window.setTimeout(ping, 400);
+      window.setTimeout(ping, 1200);
+    });
+
+    frame.addEventListener("error", () => showYoutubeFallback(watchUrl));
+
+    youtubeWatchTimer = window.setTimeout(() => {
+      if (!youtubeResolved) showYoutubeFallback(watchUrl);
+    }, YOUTUBE_READY_MS);
+  }
+
   function clearFlyer() {
+    clearYoutubeWatchers();
     if (activeVideo) {
       activeVideo.pause();
       activeVideo = null;
@@ -118,6 +259,7 @@
 
     if (activeVideo) activeVideo.pause();
     if (activeFrame) activeFrame.src = "about:blank";
+    clearYoutubeWatchers();
 
     flyer.classList.remove("is-expanded");
     lightbox.classList.remove("is-open");
@@ -147,6 +289,7 @@
 
     let mediaEl;
     if (type === "youtube") {
+      const watchUrl = watchUrlFor(src, trigger);
       const cover = document.createElement("img");
       cover.src = trigger.querySelector("img")?.src || "";
       cover.alt = trigger.querySelector("img")?.alt || "Video";
@@ -154,14 +297,19 @@
 
       mediaEl = document.createElement("iframe");
       mediaEl.className = "lightbox__youtube";
+      mediaEl.id = `lightbox-yt-${src}`;
       mediaEl.title = trigger.getAttribute("aria-label") || "YouTube video";
       mediaEl.allow =
         "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       mediaEl.setAttribute("allowfullscreen", "");
       mediaEl.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-      mediaEl.src = `https://www.youtube.com/embed/${encodeURIComponent(src)}?autoplay=1&rel=0&modestbranding=1`;
+      const origin = encodeURIComponent(window.location.origin);
+      mediaEl.src = `https://www.youtube.com/embed/${encodeURIComponent(
+        src
+      )}?autoplay=1&rel=0&modestbranding=1&enablejsapi=1&origin=${origin}`;
       flyer.appendChild(mediaEl);
       activeFrame = mediaEl;
+      attachYoutubeWatchers(mediaEl, watchUrl);
     } else if (type === "video") {
       mediaEl = document.createElement("video");
       mediaEl.src = src;
@@ -187,7 +335,10 @@
 
     lightbox.classList.add("is-open");
 
-    await whenReady(type === "youtube" ? flyer.querySelector("img") || mediaEl : mediaEl, type === "youtube" ? "image" : type);
+    await whenReady(
+      type === "youtube" ? flyer.querySelector("img") || mediaEl : mediaEl,
+      type === "youtube" ? "image" : type
+    );
     if (!flyer) return;
 
     const { w, h } = mediaSize(mediaEl, type);
@@ -206,6 +357,7 @@
   document.addEventListener("click", (event) => {
     const trigger = event.target.closest(TRIGGER_SEL);
     if (!trigger) return;
+    if (!trigger.getAttribute("data-lightbox")) return;
     event.preventDefault();
     openLightbox(trigger);
   });
