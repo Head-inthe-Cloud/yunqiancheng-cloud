@@ -173,7 +173,7 @@
   }
 
   document.addEventListener("click", (event) => {
-    const trigger = event.target.closest(".news-card__media");
+    const trigger = event.target.closest(".news-card__media, .work-card__media");
     if (!trigger) return;
     event.preventDefault();
     openLightbox(trigger);

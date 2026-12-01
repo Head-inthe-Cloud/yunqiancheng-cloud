@@ -300,41 +300,219 @@
 
         <div class="work-group" id="papers">
           <h3 class="subsection-title">Papers</h3>
-          <div class="gallery" aria-label="Papers">
-            <figure>
-              <img src="assets/images/project-01.jpg" alt="WildDet3D open-vocabulary 3D detection" width="400" height="400" />
-            </figure>
-            <figure>
-              <img src="assets/images/project-02.png" alt="An overview of the PALMS+ framework" width="400" height="400" />
-            </figure>
-            <figure>
-              <img src="assets/images/project-03.png" alt="PALMS floor-plan matching and particle filter initialization" width="400" height="400" />
-            </figure>
-            <figure>
-              <img src="assets/images/project-04.png" alt="Landmark-grounded navigation with generated instructions" width="400" height="400" />
-            </figure>
-            <figure>
-              <img src="assets/images/project-05.png" alt="Remote photoplethysmography pulse estimation from video" width="400" height="400" />
-            </figure>
-          </div>
+          <ul class="work-list">
+            <li class="work-card">
+              <div class="work-card__body">
+                <h4>SlugTrails: An Egocentric Benchmark for Floor Plan Localization in Large Buildings</h4>
+                <p class="work-card__meta">In submission, ICRA 2027</p>
+                <p>
+                  Built SlugTrails, a large-building floor-plan localization benchmark with egocentric Aria glasses
+                  capture across 3 campus buildings and 6 floors (22K m²), CAD-aligned floor plans, and laser-anchored
+                  trajectories under single-frame, sweep, and sequential protocols. Stock models fail in the wild, while
+                  SlugTrails fine-tuning lifts performance that generalizes across datasets.
+                  <a href="https://arxiv.org/abs/2609.19876" target="_blank" rel="noopener">arXiv</a>
+                </p>
+              </div>
+              <button
+                type="button"
+                class="work-card__media"
+                data-lightbox="image"
+                data-src="assets/images/news/slugtrails.png"
+                aria-label="Expand SlugTrails media"
+              >
+                <img src="assets/images/news/slugtrails.png" alt="SlugTrails dataset preview" loading="lazy" />
+              </button>
+            </li>
+
+            <li class="work-card">
+              <div class="work-card__body">
+                <h4>GravL²: Gravity-Guided Structural-Semantic Graph Relocalization</h4>
+                <p class="work-card__meta">In submission, ICRA 2027</p>
+                <p>
+                  A unified indoor relocalization framework that triangulates gravity-aligned vertical lines (glines)
+                  from monocular video and IMU into a compact 2D structural graph, supporting both revisited spaces
+                  (video-built maps) and unvisited buildings (architectural floor plans) via CLIPPER+ graph matching and
+                  closed-form SE(2) pose recovery. Competitive with visual localization at far smaller map storage
+                  (78KB for a 5-story campus building).
+                </p>
+              </div>
+            </li>
+
+            <li class="work-card">
+              <div class="work-card__body">
+                <h4>ATLAS: Aligning in Top-down Layouts at Scale</h4>
+                <p class="work-card__meta">In submission, ICRA 2027</p>
+                <p>
+                  Co-authored ATLAS, a monocular floor-plan localization method that matches learned bird’s-eye-view
+                  image features against an implicit neural map via exhaustive template matching, replacing lossy
+                  depth-ray matching and requiring only pose supervision. Achieved new state of the art at building
+                  scale on two datasets with one jointly trained model.
+                </p>
+              </div>
+            </li>
+
+            <li class="work-card">
+              <div class="work-card__body">
+                <h4>WildDet3D: Scaling Promptable 3D Detection in the Wild</h4>
+                <p class="work-card__meta">Two CVPR 2026 workshops · In submission, CVPR 2027</p>
+                <p>
+                  Collaborated on WildDet3D, a promptable, multi-modal, open-vocabulary 3D object detection framework
+                  supported by a large-scale real-world dataset (1M images across 13.5K categories). Curated 3D data via
+                  bounding-box alignment and automatic rejection pipelines, and evaluated monocular depth estimation
+                  models for their impact on 3D detection quality.
+                  <a href="https://allenai.org/papers/wilddet3d" target="_blank" rel="noopener">WildDet3D</a>
+                </p>
+              </div>
+              <button
+                type="button"
+                class="work-card__media"
+                data-lightbox="image"
+                data-src="assets/images/news/wilddet3d.png"
+                aria-label="Expand WildDet3D media"
+              >
+                <img src="assets/images/news/wilddet3d.png" alt="WildDet3D overview graphic" loading="lazy" />
+              </button>
+            </li>
+
+            <li class="work-card">
+              <div class="work-card__body">
+                <h4>PALMS+: Modular Image-Based Floor Plan Localization Leveraging Depth Foundation Model</h4>
+                <p class="work-card__meta">First author, WACV 2026</p>
+                <p>
+                  A modular, infrastructure-free indoor localization system that reconstructs scale-aligned 3D geometry
+                  from monocular images using a depth foundation model, matches it to floor plans, and produces
+                  interpretable posterior heatmaps—improving stationary and sequential localization accuracy (5× and
+                  2.5×) and enabling deployment on any camera-equipped device. Also collected and annotated a new
+                  indoor localization dataset with 80 observations across four large campus buildings.
+                  <a href="https://arxiv.org/abs/2511.09724" target="_blank" rel="noopener">arXiv</a>
+                </p>
+              </div>
+              <button
+                type="button"
+                class="work-card__media"
+                data-lightbox="image"
+                data-src="assets/images/news/palms-plus.png"
+                aria-label="Expand PALMS+ media"
+              >
+                <img src="assets/images/news/palms-plus.png" alt="PALMS+ framework overview" loading="lazy" />
+              </button>
+            </li>
+
+            <li class="work-card">
+              <div class="work-card__body">
+                <h4>PALMS: Plane-based Accessible Indoor Localization Using Mobile Smartphones</h4>
+                <p class="work-card__meta">Best Presentation, IPIN 2024</p>
+                <p>
+                  An indoor global localization and relocalization system for mobile smartphones that uses only publicly
+                  available floor plans, smartphone LiDAR, and inertial sensors—high accessibility and low cost, with a
+                  6.7× improvement over traditional methods. Introduced the Certainly Empty Space (CES) constraint and
+                  an iOS ARKit app with VIO and particle-filter path tracking.
+                  <a href="https://arxiv.org/abs/2410.15694" target="_blank" rel="noopener">arXiv</a>
+                </p>
+              </div>
+              <button
+                type="button"
+                class="work-card__media"
+                data-lightbox="image"
+                data-src="assets/images/project-03.png"
+                aria-label="Expand PALMS media"
+              >
+                <img src="assets/images/project-03.png" alt="PALMS particle-filter localization overview" loading="lazy" />
+              </button>
+            </li>
+          </ul>
         </div>
 
         <div class="work-group" id="other-works">
           <h3 class="subsection-title">Other works</h3>
-          <div class="gallery" aria-label="Other works">
-            <figure>
-              <img src="assets/images/project-06.jpg" alt="Photo-to-comic style transfer results" width="400" height="400" />
-            </figure>
-            <figure>
-              <img src="assets/images/project-07.png" alt="Multi-robot convoy with onboard LiDAR" width="400" height="400" />
-            </figure>
-            <figure>
-              <img src="assets/images/project-08.png" alt="Campus marketplace web app UI" width="400" height="400" />
-            </figure>
-          </div>
-        </div>
+          <ul class="work-list">
+            <li class="work-card">
+              <div class="work-card__body">
+                <h4>Auto-photoload — combustible fuel load from imagery</h4>
+                <p class="work-card__meta">Allen Institute for AI · Deep Learning Research Engineer</p>
+                <p>
+                  Pioneered a contrastive learning approach to estimate weights of combustible materials from images by
+                  fine-tuning DINOv2 on a small dataset, using multi-class balancing and augmentation. Outperformed the
+                  baseline by 30%, reaching 70–90% accuracy across classification tasks.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="work-card__media"
+                data-lightbox="image"
+                data-src="assets/images/news/photoload.png"
+                aria-label="Expand Auto-photoload media"
+              >
+                <img src="assets/images/news/photoload.png" alt="Auto-photoload visualization" loading="lazy" />
+              </button>
+            </li>
 
-        <p class="more-link" style="color:var(--muted);font-size:0.92rem;margin:1rem 0 0;">Project detail pages coming soon.</p>
+            <li class="work-card">
+              <div class="work-card__body">
+                <h4>On-device contactless vitals measurement</h4>
+                <p class="work-card__meta">Microsoft GRAIL · Undergraduate Research Assistant</p>
+                <p>
+                  Assisted on-device contactless vitals research with the MTTS-CAN model, studying background and lighting
+                  augmentation effects. Performed data augmentation on AFRL and MMSE-HR with MODNet background
+                  replacement, and evaluated models on UW HYAK.
+                  <a href="https://www.microsoft.com/en-us/research/publication/multi-task-temporal-shift-attention-networks-for-on-device-contactless-vitals-measurement/" target="_blank" rel="noopener">MTTS-CAN</a>
+                </p>
+              </div>
+              <button
+                type="button"
+                class="work-card__media"
+                data-lightbox="image"
+                data-src="assets/images/project-05.png"
+                aria-label="Expand vitals media"
+              >
+                <img src="assets/images/project-05.png" alt="Remote pulse signal estimation from video" loading="lazy" />
+              </button>
+            </li>
+
+            <li class="work-card">
+              <div class="work-card__body">
+                <h4>Millipod Autonomous Vehicle — Micro-AV SPC</h4>
+                <p class="work-card__meta">Computer Vision Researcher · Sep 2020 — Apr 2022</p>
+                <p>
+                  Transfer-learned YOLOv5-s for obstacle avoidance (~90% accuracy), improved novel-color detection from
+                  70% to 90% via augmentation, and implemented lidar-based detection with deep learning and Bayesian
+                  signal processing on a self-built 2D range-lidar dataset, plus SegNet / Canny / Hough lane segmentation.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="work-card__media"
+                data-lightbox="image"
+                data-src="assets/images/project-07.png"
+                aria-label="Expand Millipod media"
+              >
+                <img src="assets/images/project-07.png" alt="Millipod multi-robot convoy" loading="lazy" />
+              </button>
+            </li>
+
+            <li class="work-card">
+              <div class="work-card__body">
+                <h4>StyleGAN2 face generation &amp; style transfer</h4>
+                <p class="work-card__meta">Shenzhen Glint Institute of AI and Robotics · Generative AI Engineer Intern</p>
+                <p>
+                  Trained and fine-tuned 10+ StyleGAN2 face generation/transformation models shipped in the Amemori
+                  mobile app; built data pipelines that cut processing time by 50%, prepared 10K+ image/video samples,
+                  and used StyleGAN2 to fill missing diversity in training data.
+                  <a href="https://github.com/Head-inthe-Cloud/StyleGAN2_pSp_mixed_style_face_transformation" target="_blank" rel="noopener">Code</a>
+                </p>
+              </div>
+              <button
+                type="button"
+                class="work-card__media"
+                data-lightbox="image"
+                data-src="assets/images/project-06.jpg"
+                aria-label="Expand StyleGAN media"
+              >
+                <img src="assets/images/project-06.jpg" alt="Photo-to-comic style transfer results" loading="lazy" />
+              </button>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
