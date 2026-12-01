@@ -241,11 +241,31 @@ section {
   font-weight: 650;
 }
 
+.selected-work__meta {
+  margin: 0 0 0.55rem;
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
 .selected-work__lede {
   margin: 0;
   color: var(--muted);
   font-size: 0.98rem;
   max-width: 42rem;
+}
+
+.selected-work__lede + .selected-work__lede {
+  margin-top: 0.55rem;
+}
+
+a.selected-work__media {
+  text-decoration: none;
+  color: inherit;
+}
+
+.selected-work__media--link {
+  cursor: pointer;
 }
 
 .selected-work__links {
