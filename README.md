@@ -24,8 +24,27 @@ gh api -X POST repos/Head-inthe-Cloud/yunqiancheng-cloud/pages \
 
 Then open: https://head-inthe-cloud.github.io/yunqiancheng-cloud/
 
+## News media (optional)
+
+Each news card can include a clickable thumbnail. Clicking opens a slow centered lightbox; videos autoplay.
+
+**Image**
+```html
+<button type="button" class="news-card__media" data-lightbox="image" data-src="assets/news/foo.jpg" aria-label="Expand media">
+  <img src="assets/news/foo.jpg" alt="..." loading="lazy" />
+</button>
+```
+
+**Video**
+```html
+<button type="button" class="news-card__media" data-lightbox="video" data-src="assets/news/foo.mp4" aria-label="Expand media">
+  <video src="assets/news/foo.mp4" muted preload="metadata" playsinline></video>
+</button>
+```
+
+Omit the button entirely if a news item has no media.
+
 ## Notes
 
 - Source content copied from the live Wix homepage.
-- Project “Learn More Details” still points at the Wix collection page until that page is migrated.
-- Do not add a `CNAME` for `yunqiancheng.cloud` until you are ready to cut DNS from Wix.
+- Custom domain: `yunqiancheng.cloud` via GitHub Pages `CNAME`.

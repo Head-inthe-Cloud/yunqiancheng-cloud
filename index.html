@@ -76,79 +76,132 @@
       <div class="wrap">
         <h2 class="section-title">News</h2>
         <ul class="news">
-          <li>
-            <h3>09/16/2026 · SlugTrails benchmark release</h3>
-            <p>
-              SlugTrails is a project I led at UC Santa Cruz. It is a large-building floor-plan localization benchmark
-              built with realistic egocentric data: Aria glasses recordings across 3 campus buildings and 6 floors
-              (~22K m²), with CAD-derived floor plans, laser-anchored trajectories, and a unified protocol covering
-              single-frame, multi-view sweep, and sequential localization. In the paper we show that existing models
-              nearly fail in the wild while fine-tuning on SlugTrails substantially improves performance that can be
-              generalized across datasets—evidence that floor-plan localization is limited more by indoor data than by
-              architecture.
-              <a href="https://arxiv.org/abs/2609.19876" target="_blank" rel="noopener">SlugTrails</a>
-            </p>
+          <li class="news-card">
+            <div class="news-card__body">
+              <h3>09/16/2026 · SlugTrails benchmark release</h3>
+              <p>
+                SlugTrails is a project I led at UC Santa Cruz. It is a large-building floor-plan localization benchmark
+                built with realistic egocentric data: Aria glasses recordings across 3 campus buildings and 6 floors
+                (~22K m²), with CAD-derived floor plans, laser-anchored trajectories, and a unified protocol covering
+                single-frame, multi-view sweep, and sequential localization. In the paper we show that existing models
+                nearly fail in the wild while fine-tuning on SlugTrails substantially improves performance that can be
+                generalized across datasets—evidence that floor-plan localization is limited more by indoor data than by
+                architecture.
+                <a href="https://arxiv.org/abs/2609.19876" target="_blank" rel="noopener">SlugTrails</a>
+              </p>
+            </div>
+            <!-- Optional media: image or video. Click opens a slow centered lightbox. -->
+            <button
+              type="button"
+              class="news-card__media"
+              data-lightbox="image"
+              data-src="assets/images/project-01.jpg"
+              aria-label="Expand SlugTrails media"
+            >
+              <img src="assets/images/project-01.jpg" alt="SlugTrails preview" loading="lazy" />
+            </button>
           </li>
-          <li>
-            <h3>04/07/2026 · WildDet3D Project release — Ai2</h3>
-            <p>
-              WildDet3D is a project that I collaborated on during my time at Ai2. It is a state-of-the-art,
-              open-vocabulary 3D detection model that combines practicality and robustness by taking multi-modal
-              prompting (point, text, box, depth) and training on a diverse dataset of 1M real images across 13.5K
-              categories — the largest 3D detection dataset to date. It also comes with a benchmark, an iOS App, and
-              demos with AR/VR.
-              <a href="https://allenai.org/blog/wilddet3d" target="_blank" rel="noopener">WildDet3D</a>
-            </p>
+          <li class="news-card">
+            <div class="news-card__body">
+              <h3>04/07/2026 · WildDet3D Project release — Ai2</h3>
+              <p>
+                WildDet3D is a project that I collaborated on during my time at Ai2. It is a state-of-the-art,
+                open-vocabulary 3D detection model that combines practicality and robustness by taking multi-modal
+                prompting (point, text, box, depth) and training on a diverse dataset of 1M real images across 13.5K
+                categories — the largest 3D detection dataset to date. It also comes with a benchmark, an iOS App, and
+                demos with AR/VR.
+                <a href="https://allenai.org/blog/wilddet3d" target="_blank" rel="noopener">WildDet3D</a>
+              </p>
+            </div>
+            <button
+              type="button"
+              class="news-card__media"
+              data-lightbox="image"
+              data-src="assets/images/project-04.png"
+              aria-label="Expand WildDet3D media"
+            >
+              <img src="assets/images/project-04.png" alt="WildDet3D preview" loading="lazy" />
+            </button>
           </li>
-          <li>
-            <h3>11/10/2025 · Paper accepted to WACV 2026</h3>
-            <p>
-              We are excited to share that our paper “PALMS+: Modular Image-Based Floor Plan Localization Leveraging
-              Depth Foundation Model” has been accepted to WACV 2026 — the Winter Conference on Applications of
-              Computer Vision in Tucson, Arizona.
-              <a href="https://arxiv.org/abs/2511.09724" target="_blank" rel="noopener">PALMS+</a>
-            </p>
+          <li class="news-card">
+            <div class="news-card__body">
+              <h3>11/10/2025 · Paper accepted to WACV 2026</h3>
+              <p>
+                We are excited to share that our paper “PALMS+: Modular Image-Based Floor Plan Localization Leveraging
+                Depth Foundation Model” has been accepted to WACV 2026 — the Winter Conference on Applications of
+                Computer Vision in Tucson, Arizona.
+                <a href="https://arxiv.org/abs/2511.09724" target="_blank" rel="noopener">PALMS+</a>
+              </p>
+            </div>
+            <button
+              type="button"
+              class="news-card__media"
+              data-lightbox="image"
+              data-src="assets/images/project-02.png"
+              aria-label="Expand PALMS+ media"
+            >
+              <img src="assets/images/project-02.png" alt="PALMS+ overview" loading="lazy" />
+            </button>
           </li>
-          <li>
-            <h3>04/30/2025 · Reviewer of the Month — mHealth</h3>
-            <p>
-              Highlighted as one of the Reviewers of the month by the mHealth journal.
-              <a href="https://mhealth.amegroups.org/post/view/reviewer-of-the-month-2025" target="_blank" rel="noopener">Announcement</a>
-            </p>
+          <li class="news-card">
+            <div class="news-card__body">
+              <h3>04/30/2025 · Reviewer of the Month — mHealth</h3>
+              <p>
+                Highlighted as one of the Reviewers of the month by the mHealth journal.
+                <a href="https://mhealth.amegroups.org/post/view/reviewer-of-the-month-2025" target="_blank" rel="noopener">Announcement</a>
+              </p>
+            </div>
           </li>
-          <li>
-            <h3>11/20/2024 · Presenting work at the 4th Southwest Fire Ecology Conference</h3>
-            <p>
-              We will be presenting our work with Ai2's Wildlands team: Auto-photoload: Automating fine woody fuel load
-              estimation using computer vision, at the 4th Southwest Fire Ecology Conference in Santa Fe.
-              <a href="https://swfireconference.org/schedule/" target="_blank" rel="noopener">Conference schedule</a>
-            </p>
+          <li class="news-card">
+            <div class="news-card__body">
+              <h3>11/20/2024 · Presenting work at the 4th Southwest Fire Ecology Conference</h3>
+              <p>
+                We will be presenting our work with Ai2's Wildlands team: Auto-photoload: Automating fine woody fuel load
+                estimation using computer vision, at the 4th Southwest Fire Ecology Conference in Santa Fe.
+                <a href="https://swfireconference.org/schedule/" target="_blank" rel="noopener">Conference schedule</a>
+              </p>
+            </div>
           </li>
-          <li>
-            <h3>10/17/2024 · Best Presentation Award at IPIN 2024</h3>
-            <p>
-              Our presentation of the paper “PALMS: Plane-based Accessible Indoor Localization Using Mobile Smartphones”
-              has received the Best Presentation award at IPIN 2024 — the 14th International Conference on Indoor
-              Positioning and Indoor Navigation in Hong Kong!
-              <a href="https://arxiv.org/abs/2410.15694" target="_blank" rel="noopener">PALMS</a>
-            </p>
+          <li class="news-card">
+            <div class="news-card__body">
+              <h3>10/17/2024 · Best Presentation Award at IPIN 2024</h3>
+              <p>
+                Our presentation of the paper “PALMS: Plane-based Accessible Indoor Localization Using Mobile Smartphones”
+                has received the Best Presentation award at IPIN 2024 — the 14th International Conference on Indoor
+                Positioning and Indoor Navigation in Hong Kong!
+                <a href="https://arxiv.org/abs/2410.15694" target="_blank" rel="noopener">PALMS</a>
+              </p>
+            </div>
+            <button
+              type="button"
+              class="news-card__media"
+              data-lightbox="image"
+              data-src="assets/images/indoor-loc.jpg"
+              aria-label="Expand PALMS media"
+            >
+              <img src="assets/images/indoor-loc.jpg" alt="Indoor localization preview" loading="lazy" />
+            </button>
           </li>
-          <li>
-            <h3>09/19/2024 · Work presented at NOAA AI Workshop</h3>
-            <p>
-              Presented our work at Ai2 on using deep learning to automate the Photoload sampling technique for forest
-              fire management at the 6th NOAA AI Workshop. (I took Patrick Johnson's time slot)
-              <a href="https://www.noaa.gov/ai/events/6th-noaa-ai-workshop-2024" target="_blank" rel="noopener">NOAA AI Workshop</a>
-            </p>
+          <li class="news-card">
+            <div class="news-card__body">
+              <h3>09/19/2024 · Work presented at NOAA AI Workshop</h3>
+              <p>
+                Presented our work at Ai2 on using deep learning to automate the Photoload sampling technique for forest
+                fire management at the 6th NOAA AI Workshop. (I took Patrick Johnson's time slot)
+                <a href="https://www.noaa.gov/ai/events/6th-noaa-ai-workshop-2024" target="_blank" rel="noopener">NOAA AI Workshop</a>
+              </p>
+            </div>
           </li>
-          <li>
-            <h3>07/29/2024 · Paper accepted to IPIN 2024</h3>
-            <p>
-              We are excited to share that our paper “PALMS: Plane-based Accessible Indoor Localization Using Mobile
-              Smartphones” has been accepted by IPIN 2024 — the 14th International Conference on Indoor Positioning and
-              Indoor Navigation in Hong Kong.
-              <a href="https://arxiv.org/abs/2410.15694" target="_blank" rel="noopener">PALMS</a>
-            </p>
+          <li class="news-card">
+            <div class="news-card__body">
+              <h3>07/29/2024 · Paper accepted to IPIN 2024</h3>
+              <p>
+                We are excited to share that our paper “PALMS: Plane-based Accessible Indoor Localization Using Mobile
+                Smartphones” has been accepted by IPIN 2024 — the 14th International Conference on Indoor Positioning and
+                Indoor Navigation in Hong Kong.
+                <a href="https://arxiv.org/abs/2410.15694" target="_blank" rel="noopener">PALMS</a>
+              </p>
+            </div>
           </li>
         </ul>
       </div>
@@ -263,5 +316,15 @@
       <p>© 2022–2026 by Patrick Cheng. Migrated from Wix to GitHub Pages (preview).</p>
     </div>
   </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lightbox__backdrop" aria-label="Close media"></button>
+    <div class="lightbox__dialog" role="dialog" aria-modal="true" aria-label="Expanded media">
+      <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+      <div class="lightbox__stage"></div>
+    </div>
+  </div>
+
+  <script src="media-lightbox.js" defer></script>
 </body>
 </html>
