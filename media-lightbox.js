@@ -5,6 +5,7 @@
   const stage = lightbox.querySelector(".lightbox__stage");
   const closeBtns = lightbox.querySelectorAll(".lightbox__backdrop, .lightbox__close");
   let activeVideo = null;
+  let activeFrame = null;
   let lastFocus = null;
   let scrollY = 0;
   let originRect = null;
@@ -14,6 +15,7 @@
   const DURATION = 550;
   const PAD_X = 0.92;
   const PAD_Y = 0.88;
+  const TRIGGER_SEL = ".news-card__media, .work-card__media, .selected-work__media";
 
   function lockScroll() {
     scrollY = window.scrollY;
@@ -34,7 +36,7 @@
   function fitRect(mediaW, mediaH) {
     const maxW = window.innerWidth * PAD_X;
     const maxH = window.innerHeight * PAD_Y;
-    const aspect = mediaW / mediaH || 16 / 10;
+    const aspect = mediaW / mediaH || 16 / 9;
     let width = maxW;
     let height = width / aspect;
     if (height > maxH) {
@@ -57,6 +59,9 @@
   }
 
   function mediaSize(el, type) {
+    if (type === "youtube") {
+      return { w: 1280, h: 720 };
+    }
     if (type === "video") {
       const w = el.videoWidth || 1280;
       const h = el.videoHeight || 720;
@@ -69,6 +74,10 @@
 
   function whenReady(el, type) {
     return new Promise((resolve) => {
+      if (type === "youtube") {
+        resolve();
+        return;
+      }
       if (type === "video") {
         if (el.readyState >= 1 && el.videoWidth) {
           resolve();
@@ -92,6 +101,10 @@
       activeVideo.pause();
       activeVideo = null;
     }
+    if (activeFrame) {
+      activeFrame.src = "about:blank";
+      activeFrame = null;
+    }
     if (flyer) {
       flyer.remove();
       flyer = null;
@@ -104,6 +117,8 @@
     closing = true;
 
     if (activeVideo) activeVideo.pause();
+    if (activeFrame) activeFrame.src = "about:blank";
+
     flyer.classList.remove("is-expanded");
     lightbox.classList.remove("is-open");
     placeFlyer(originRect);
@@ -131,7 +146,23 @@
     flyer.className = "lightbox__flyer";
 
     let mediaEl;
-    if (type === "video") {
+    if (type === "youtube") {
+      const cover = document.createElement("img");
+      cover.src = trigger.querySelector("img")?.src || "";
+      cover.alt = trigger.querySelector("img")?.alt || "Video";
+      flyer.appendChild(cover);
+
+      mediaEl = document.createElement("iframe");
+      mediaEl.className = "lightbox__youtube";
+      mediaEl.title = trigger.getAttribute("aria-label") || "YouTube video";
+      mediaEl.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      mediaEl.setAttribute("allowfullscreen", "");
+      mediaEl.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      mediaEl.src = `https://www.youtube.com/embed/${encodeURIComponent(src)}?autoplay=1&rel=0&modestbranding=1`;
+      flyer.appendChild(mediaEl);
+      activeFrame = mediaEl;
+    } else if (type === "video") {
       mediaEl = document.createElement("video");
       mediaEl.src = src;
       mediaEl.controls = true;
@@ -156,7 +187,7 @@
 
     lightbox.classList.add("is-open");
 
-    await whenReady(mediaEl, type);
+    await whenReady(type === "youtube" ? flyer.querySelector("img") || mediaEl : mediaEl, type === "youtube" ? "image" : type);
     if (!flyer) return;
 
     const { w, h } = mediaSize(mediaEl, type);
@@ -173,7 +204,7 @@
   }
 
   document.addEventListener("click", (event) => {
-    const trigger = event.target.closest(".news-card__media, .work-card__media");
+    const trigger = event.target.closest(TRIGGER_SEL);
     if (!trigger) return;
     event.preventDefault();
     openLightbox(trigger);

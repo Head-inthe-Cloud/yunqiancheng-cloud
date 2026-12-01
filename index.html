@@ -76,28 +76,61 @@
     <section id="selected-work" class="selected-work">
       <div class="wrap">
         <h2 class="section-title">Selected Work</h2>
-        <article class="selected-work__card">
-          <h3 class="selected-work__title">Depth Pro 2 on SlugTrails</h3>
-          <p class="selected-work__lede">
-            Monocular 3D reconstruction from egocentric indoor video using Depth Pro 2.
-            With a video and good camera poses, you can build a reconstruction like this—no LiDAR required.
-          </p>
-          <div class="video-embed">
-            <iframe
-              src="https://www.youtube.com/embed/9Hp2bn3SaL0"
-              title="Depth Pro 2 on SlugTrails — trilogy demo"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-              loading="lazy"
-            ></iframe>
-          </div>
-          <div class="selected-work__links">
-            <a class="btn" href="https://github.com/Head-inthe-Cloud/slugtrails-depthpro2-session-mesh" target="_blank" rel="noopener">Code</a>
-            <a class="btn" href="https://arxiv.org/abs/2609.19876" target="_blank" rel="noopener">SlugTrails</a>
-            <a class="btn" href="https://www.youtube.com/watch?v=9Hp2bn3SaL0" target="_blank" rel="noopener">Watch on YouTube</a>
-          </div>
-        </article>
+        <ul class="selected-work-list">
+          <li>
+            <article class="selected-work__card">
+              <div class="selected-work__copy">
+                <h3 class="selected-work__title">Depth Pro 2 on SlugTrails</h3>
+                <p class="selected-work__lede">
+                  Monocular 3D reconstruction from egocentric indoor video using Depth Pro 2.
+                  With a video and good camera poses, you can build a reconstruction like this—no LiDAR required.
+                </p>
+                <div class="selected-work__links">
+                  <a class="btn" href="https://github.com/Head-inthe-Cloud/slugtrails-depthpro2-session-mesh" target="_blank" rel="noopener">Code</a>
+                  <a class="btn" href="https://arxiv.org/abs/2609.19876" target="_blank" rel="noopener">SlugTrails</a>
+                  <a class="btn" href="https://www.youtube.com/watch?v=9Hp2bn3SaL0" target="_blank" rel="noopener">YouTube</a>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="selected-work__media"
+                data-lightbox="youtube"
+                data-src="9Hp2bn3SaL0"
+                aria-label="Play Depth Pro 2 on SlugTrails"
+              >
+                <img src="assets/images/selected/depthpro2-thumb.jpg" alt="Depth Pro 2 on SlugTrails video thumbnail" loading="lazy" />
+                <span class="selected-work__play" aria-hidden="true"></span>
+              </button>
+            </article>
+          </li>
+          <li>
+            <article class="selected-work__card">
+              <div class="selected-work__copy">
+                <h3 class="selected-work__title">WildDet3D — monocular 3D detection in the wild</h3>
+                <p class="selected-work__lede">
+                  Most vision systems can tell you what is in an image — WildDet3D tells you where that object sits in
+                  three dimensions, from a single photograph. Promptable open-vocabulary 3D boxes across 13K+
+                  categories, with text, point, or 2D-box inputs.
+                </p>
+                <div class="selected-work__links">
+                  <a class="btn" href="https://allenai.org/blog/wilddet3d" target="_blank" rel="noopener">Blog</a>
+                  <a class="btn" href="https://allenai.org/papers/wilddet3d" target="_blank" rel="noopener">Paper</a>
+                  <a class="btn" href="https://www.youtube.com/watch?v=RgHKmOqb7I4" target="_blank" rel="noopener">YouTube</a>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="selected-work__media"
+                data-lightbox="youtube"
+                data-src="RgHKmOqb7I4"
+                aria-label="Play WildDet3D video"
+              >
+                <img src="assets/images/selected/wilddet3d-thumb.jpg" alt="WildDet3D video thumbnail" loading="lazy" />
+                <span class="selected-work__play" aria-hidden="true"></span>
+              </button>
+            </article>
+          </li>
+        </ul>
       </div>
     </section>
 
