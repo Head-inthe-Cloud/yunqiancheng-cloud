@@ -228,7 +228,7 @@ section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 112px;
   gap: 0.85rem 1rem;
-  align-items: start;
+  align-items: center;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 0.9rem;
@@ -369,12 +369,7 @@ body.lightbox-open {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  background: #111;
-}
-
-.lightbox__flyer.is-expanded img,
-.lightbox__flyer.is-expanded video {
-  object-fit: contain;
+  background: #0b0d10;
 }
 
 @media (max-width: 560px) {
@@ -433,16 +428,20 @@ body.lightbox-open {
 
 .gallery figure {
   margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
   border-radius: 0.75rem;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: #ddd;
+  background: #ece8e1;
 }
 
 .gallery img {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  height: 100%;
+  object-fit: contain;
   object-position: center;
 }
 

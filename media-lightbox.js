@@ -12,6 +12,8 @@
   let closing = false;
 
   const DURATION = 550;
+  const PAD_X = 0.92;
+  const PAD_Y = 0.88;
 
   function lockScroll() {
     scrollY = window.scrollY;
@@ -29,10 +31,10 @@
     window.scrollTo(0, scrollY);
   }
 
-  function targetRect() {
-    const maxW = Math.min(window.innerWidth * 0.9, 960);
-    const maxH = Math.min(window.innerHeight * 0.86, 720);
-    const aspect = 16 / 10;
+  function fitRect(mediaW, mediaH) {
+    const maxW = window.innerWidth * PAD_X;
+    const maxH = window.innerHeight * PAD_Y;
+    const aspect = mediaW / mediaH || 16 / 10;
     let width = maxW;
     let height = width / aspect;
     if (height > maxH) {
@@ -52,6 +54,37 @@
     flyer.style.top = `${rect.top}px`;
     flyer.style.width = `${rect.width}px`;
     flyer.style.height = `${rect.height}px`;
+  }
+
+  function mediaSize(el, type) {
+    if (type === "video") {
+      const w = el.videoWidth || 1280;
+      const h = el.videoHeight || 720;
+      return { w, h };
+    }
+    const w = el.naturalWidth || el.width || 1280;
+    const h = el.naturalHeight || el.height || 800;
+    return { w, h };
+  }
+
+  function whenReady(el, type) {
+    return new Promise((resolve) => {
+      if (type === "video") {
+        if (el.readyState >= 1 && el.videoWidth) {
+          resolve();
+          return;
+        }
+        el.addEventListener("loadedmetadata", () => resolve(), { once: true });
+        el.addEventListener("error", () => resolve(), { once: true });
+        return;
+      }
+      if (el.complete && el.naturalWidth) {
+        resolve();
+        return;
+      }
+      el.addEventListener("load", () => resolve(), { once: true });
+      el.addEventListener("error", () => resolve(), { once: true });
+    });
   }
 
   function clearFlyer() {
@@ -85,7 +118,7 @@
     }, DURATION);
   }
 
-  function openLightbox(trigger) {
+  async function openLightbox(trigger) {
     const type = trigger.getAttribute("data-lightbox");
     const src = trigger.getAttribute("data-src");
     if (!type || !src || closing) return;
@@ -97,19 +130,20 @@
     flyer = document.createElement("div");
     flyer.className = "lightbox__flyer";
 
+    let mediaEl;
     if (type === "video") {
-      const video = document.createElement("video");
-      video.src = src;
-      video.controls = true;
-      video.playsInline = true;
-      video.setAttribute("playsinline", "");
-      flyer.appendChild(video);
-      activeVideo = video;
+      mediaEl = document.createElement("video");
+      mediaEl.src = src;
+      mediaEl.controls = true;
+      mediaEl.playsInline = true;
+      mediaEl.setAttribute("playsinline", "");
+      flyer.appendChild(mediaEl);
+      activeVideo = mediaEl;
     } else {
-      const img = document.createElement("img");
-      img.src = src;
-      img.alt = trigger.querySelector("img")?.alt || "Expanded media";
-      flyer.appendChild(img);
+      mediaEl = document.createElement("img");
+      mediaEl.src = src;
+      mediaEl.alt = trigger.querySelector("img")?.alt || "Expanded media";
+      flyer.appendChild(mediaEl);
     }
 
     stage.appendChild(flyer);
@@ -121,7 +155,12 @@
     void flyer.offsetWidth;
 
     lightbox.classList.add("is-open");
-    placeFlyer(targetRect());
+
+    await whenReady(mediaEl, type);
+    if (!flyer) return;
+
+    const { w, h } = mediaSize(mediaEl, type);
+    placeFlyer(fitRect(w, h));
     flyer.classList.add("is-expanded");
 
     if (activeVideo) {
