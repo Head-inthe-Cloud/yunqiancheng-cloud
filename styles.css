@@ -465,6 +465,22 @@ body.lightbox-open {
   font-size: 0.92rem;
 }
 
+.work-group {
+  margin-top: 1.5rem;
+}
+
+.work-group:first-of-type {
+  margin-top: 0.35rem;
+}
+
+.subsection-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
