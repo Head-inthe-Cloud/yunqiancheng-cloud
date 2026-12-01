@@ -226,8 +226,8 @@ section {
 
 .news-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  gap: 0.85rem 1rem;
   align-items: start;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -253,27 +253,33 @@ section {
 
 .news-card__media {
   display: block;
-  width: min(42vw, 220px);
+  width: 112px;
+  height: 70px;
+  flex-shrink: 0;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 0.7rem;
+  border-radius: 0.55rem;
   overflow: hidden;
   background: #e8e4dc;
   cursor: zoom-in;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  transition: box-shadow 0.3s ease, filter 0.3s ease;
 }
 
 .news-card__media:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 10px 24px rgba(26, 26, 26, 0.12);
+  box-shadow: 0 6px 16px rgba(26, 26, 26, 0.12);
+  filter: brightness(1.03);
 }
 
 .news-card__media img,
 .news-card__media video {
   display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
+  width: 112px;
+  height: 70px;
   object-fit: cover;
+}
+
+.news-card__media.is-expanding {
+  visibility: hidden;
 }
 
 body.lightbox-open {
@@ -284,9 +290,6 @@ body.lightbox-open {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: 1.25rem;
 }
 
 .lightbox[hidden] {
@@ -299,71 +302,91 @@ body.lightbox-open {
   border: 0;
   padding: 0;
   margin: 0;
-  background: rgba(12, 16, 20, 0.62);
+  background: rgba(10, 14, 18, 0.72);
   cursor: zoom-out;
   opacity: 0;
-  transition: opacity 0.45s ease;
-}
-
-.lightbox__dialog {
-  position: relative;
-  z-index: 1;
-  width: min(960px, 100%);
-  max-height: min(88vh, 900px);
-  transform: scale(0.84);
-  opacity: 0;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+  transition: opacity 0.55s ease;
 }
 
 .lightbox.is-open .lightbox__backdrop {
   opacity: 1;
 }
 
-.lightbox.is-open .lightbox__dialog {
-  transform: scale(1);
-  opacity: 1;
+.lightbox__dialog {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .lightbox__close {
-  position: absolute;
-  top: -0.35rem;
-  right: -0.35rem;
-  z-index: 2;
-  width: 2.2rem;
-  height: 2.2rem;
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 3;
+  width: 2.4rem;
+  height: 2.4rem;
   border: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   color: var(--ink);
-  font-size: 1.45rem;
+  font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
+  pointer-events: auto;
+  opacity: 0;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: opacity 0.35s ease 0.15s;
 }
 
-.lightbox__stage {
+.lightbox.is-open .lightbox__close {
+  opacity: 1;
+}
+
+.lightbox__flyer {
+  position: fixed;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
-  border-radius: 0.9rem;
+  border-radius: 0.55rem;
   background: #111;
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.4);
+  transform-origin: top left;
+  will-change: left, top, width, height, border-radius;
+  transition:
+    left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.55s ease;
+  pointer-events: auto;
 }
 
-.lightbox__stage img,
-.lightbox__stage video {
+.lightbox__flyer img,
+.lightbox__flyer video {
   display: block;
   width: 100%;
-  max-height: min(88vh, 900px);
+  height: 100%;
   object-fit: contain;
   background: #111;
 }
 
-@media (max-width: 700px) {
+.lightbox__flyer.is-expanded img,
+.lightbox__flyer.is-expanded video {
+  object-fit: contain;
+}
+
+@media (max-width: 560px) {
   .news-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) 96px;
   }
 
-  .news-card__media {
-    width: 100%;
+  .news-card__media,
+  .news-card__media img,
+  .news-card__media video {
+    width: 96px;
+    height: 60px;
   }
 }
 
